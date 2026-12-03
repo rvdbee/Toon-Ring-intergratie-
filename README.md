@@ -35,7 +35,7 @@ Ring-deurbel ──► ring-mqtt (HA, RTSP :8554) ──► go2rtc (HA, MJPEG 10
   bijbehorende libs (glib, orc, libgst*).
 - **gst-plugins-good 1.4.5** staat niet op de gangbare Toon-feeds. Deze zijn zelf gebouwd met Yocto (zie onder):
   `rtsp`, `rtp`, `rtpmanager`, `udp`, `jpeg`, `multipart`, `isomp4`.
-  De ipk's staan (als ze gepubliceerd zijn) bij de [Releases](../../releases) van deze repository.
+  De ipk's staan in de map [`packages/`](packages/).
   gst-libav is niet nodig voor de MJPEG-route.
 
 ### Home Assistant
@@ -51,10 +51,10 @@ Ring-deurbel ──► ring-mqtt (HA, RTSP :8554) ──► go2rtc (HA, MJPEG 10
 ## Installatie
 
 1. Zet go2rtc op HA op met de voorbeeldconfig en controleer met VLC of `rtsp://HA_IP:8555/voordeur_mjpeg` beeld geeft.
-2. Kopieer deze repository naar de Toon (bijv. naar `/mnt/data/toon-ring`) en de plugins-good-ipk's naar een map (bijv. `/mnt/data/gst-extra`).
+2. Kopieer deze repository naar de Toon (bijv. naar `/mnt/data/toon-ring`).
 3. Op de Toon, als root:
    ```
-   sh /mnt/data/toon-ring/scripts/install.sh /mnt/data/gst-extra
+   sh /mnt/data/toon-ring/scripts/install.sh /mnt/data/toon-ring/packages
    ```
    Het script bewaart eerst een pakketlijst voor rollback, installeert de pakketten, schakelt de Vivante-videonode-plugin uit
    en zet de app op zijn plek.
@@ -116,10 +116,11 @@ gst-plugins-good valt onder de LGPL-2.1. De broncode is die van GStreamer 1.4.5 
 | `app/ringcam/RingcamTile.qml` | Tegel |
 | `app/ringcam/RingcamScreen.qml` | Videoscherm (MediaPlayer + VideoOutput), opnieuw proberen, sluiten na 60 s, bewaker |
 | `app/ringcam-config.example.json` | Voorbeeldconfig voor `/mnt/data/ringcam-config.json` |
+| `packages/` | Zelfgebouwde gst-plugins-good 1.4.5 ipk's (LGPL-2.1) |
 | `homeassistant/` | go2rtc-voorbeeld en ring-mqtt-tips |
 | `scripts/install.sh`, `scripts/uninstall.sh` | Installeren en verwijderen op de Toon |
 
 ## Licentie
 
-De code valt onder de [MIT-licentie](LICENSE). Het Ring-logo (`app/ringcam/logo.png`) valt daar niet onder: Ring en het Ring-logo zijn merken van Ring LLC.
+De code valt onder de [MIT-licentie](LICENSE). De ipk's in `packages/` vallen onder de LGPL-2.1 (GStreamer). Het Ring-logo (`app/ringcam/logo.png`) valt daar niet onder: Ring en het Ring-logo zijn merken van Ring LLC.
 Dit project is niet verbonden aan Ring, Eneco of Quby.
