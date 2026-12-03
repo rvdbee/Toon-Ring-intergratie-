@@ -75,7 +75,7 @@ Ring-deurbel ──► ring-mqtt (HA, RTSP :8554) ──► go2rtc (HA, MJPEG 10
    Heeft go2rtc een wachtwoord op RTSP, gebruik dan `rtsp://GEBRUIKER:WACHTWOORD@HA_IP:8555/voordeur_mjpeg`.
 6. Herstart de interface: `killall qt-gui`, en voeg de tegel **Voordeur** toe via een leeg tegelvak.
 
-Optioneel: zet een eigen `logo.png` (96x96) in `/qmf/qml/apps/ringcam/`. Die verschijnt dan in de tegel en linksboven tijdens de video.
+Het logo (`logo.png`, 96x96) verschijnt in de tegel, in de tegelkeuze en linksboven tijdens de video. Je kunt het vervangen door een eigen plaatje.
 
 ### Verwijderen
 
@@ -119,4 +119,7 @@ gst-plugins-good valt onder de LGPL-2.1. De broncode is die van GStreamer 1.4.5 
 | `homeassistant/` | go2rtc-voorbeeld en ring-mqtt-tips |
 | `scripts/install.sh`, `scripts/uninstall.sh` | Installeren en verwijderen op de Toon |
 
-Ring is een merk van Ring LLC. Dit project is niet verbonden aan Ring, Eneco of Quby.
+## Licentie
+
+De code valt onder de [MIT-licentie](LICENSE). Het Ring-logo (`app/ringcam/logo.png`) valt daar niet onder: Ring en het Ring-logo zijn merken van Ring LLC.
+Dit project is niet verbonden aan Ring, Eneco of Quby.

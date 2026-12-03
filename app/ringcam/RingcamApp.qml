@@ -5,7 +5,7 @@ App {
     id: ringcamApp
     property url tileUrl: "RingcamTile.qml"
     property url screenUrl: "RingcamScreen.qml"
-    property url thumbnailIcon: "qrc:/tsc/repo.png"
+    property url thumbnailIcon: "logo.png"
 
     // Standaardwaarden. Overschrijf ze in /mnt/data/ringcam-config.json (zie ringcam-config.example.json).
     property string title: "Voordeur"
