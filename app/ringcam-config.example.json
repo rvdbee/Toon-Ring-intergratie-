@@ -1,0 +1,7 @@
+{
+  "title": "Voordeur",
+  "haUrl": "http://HA_IP:8123",
+  "streamUrl": "rtsp://HA_IP:8555/voordeur_mjpeg",
+  "dingEntity": "binary_sensor.voordeur_ding",
+  "closeAfterSeconds": 60
+}

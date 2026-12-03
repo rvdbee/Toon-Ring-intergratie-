@@ -1,0 +1,18 @@
+# go2rtc-configuratie (Home Assistant add-on, bestand /config/go2rtc.yaml)
+# Vervang RING_MQTT_USER, RING_MQTT_PASSWORD, HA_IP en CAMERA_ID door je eigen waarden.
+# De RTSP-URL van je deurbel vind je in ring-mqtt (camera-info / "stream source").
+
+rtsp:
+  listen: ":8555"
+  # Aanbevolen: zet een wachtwoord op de RTSP-poort en neem dat dan op in streamUrl op de Toon:
+  # username: GO2RTC_USER
+  # password: GO2RTC_PASSWORD
+
+streams:
+  # Originele stream van ring-mqtt
+  voordeur: rtsp://RING_MQTT_USER:RING_MQTT_PASSWORD@HA_IP:8554/CAMERA_ID_live
+
+  # MJPEG precies in het formaat van het Toon-scherm (1024x520, boven/onder bijgesneden).
+  # De Toon 2 heeft geen hardware-videodecoder; MJPEG is licht genoeg (~50% CPU).
+  # -q:v 3 = JPEG-kwaliteit (lager = scherper), -r 12 = 12 fps.
+  voordeur_mjpeg: "ffmpeg:voordeur#video=mjpeg#raw=-vf crop=iw:iw*520/1024,scale=1024:520 -q:v 3 -r 12"
